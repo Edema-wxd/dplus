@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { redis } from "@/lib/redis";
 import { isUploadSlotName, UPLOAD_SLOTS, type UploadedFile } from "@/lib/upload-slots";
-import { saveUpload } from "@/lib/uploads";
+import { deleteUploadedFiles, saveUpload } from "@/lib/uploads";
+import { recordBlogImage, staffIdForEmail } from "@/lib/blog/posts";
 
 const ARTWORK_UPLOADS_PER_HOUR = 30;
 
@@ -31,8 +32,14 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ slot: stri
   }
   const slot = UPLOAD_SLOTS[slotName];
 
-  if (slot.adminOnly && !(await auth())) {
+  const session = slot.adminOnly ? await auth() : null;
+  if (slot.adminOnly && !session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  // Blog images also check the staff record itself, not just the session.
+  const staffId = slotName === "blogImage" ? await staffIdForEmail(session?.user?.email) : null;
+  if (slotName === "blogImage" && !staffId) {
+    return NextResponse.json({ error: "Only staff can do that." }, { status: 403 });
   }
 
   const form = await req.formData().catch(() => null);
@@ -65,7 +72,19 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ slot: stri
   const saved: UploadedFile[] = [];
   for (const file of files) {
     const data = new Uint8Array(await file.arrayBuffer());
-    saved.push(await saveUpload(slotName, data, types[file.type], file.name.slice(0, 200)));
+    const stored = await saveUpload(slotName, data, types[file.type], file.name.slice(0, 200));
+    if (slotName === "blogImage") {
+      // Recorded in a table of its own so no sweep of unreferenced uploads
+      // removes a post's cover. If that fails, the file is not left behind.
+      try {
+        await recordBlogImage(stored, file.type, staffId);
+      } catch (err) {
+        console.error("[uploads] could not record blog image:", err);
+        await deleteUploadedFiles([stored.key, ...saved.map((f) => f.key)]);
+        return NextResponse.json({ error: "The image could not be saved. Try again." }, { status: 500 });
+      }
+    }
+    saved.push(stored);
   }
   return NextResponse.json(saved);
 }

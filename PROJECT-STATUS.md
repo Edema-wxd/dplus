@@ -24,6 +24,7 @@ Stack: shadcn/ui (Radix), framer-motion, sonner, next-themes, NextAuth v5 (beta,
 | `/portfolio` | ✅ Built — project listing, DB-backed (`getPublishedPortfolioItems()`), no longer uses mock data |
 | `/portfolio/[id]` | ✅ Built — hero image, tags, client, description, additional images, CTA |
 | `/contact-us` | ✅ Built — Hero + Contact form with validation and submission handling |
+| `/blog`, `/blog/[slug]` | ✅ Built — Markdown guides from `blog_posts` (`docs/blog-schema.sql`, apply with `npm run blog:schema`). Each post also serves `/blog/<slug>.md`, `/blog/<slug>/card` (social card), and appears in `/blog/rss.xml`, `/sitemap.xml` and `/llms.txt`. `src/proxy.ts` answers drafts and scheduled posts with a real 404 and renamed addresses with a 308. Logic lives in `src/lib/blog/` |
 | `/services` | ✅ Built |
 | `/privacy` | ✅ Built |
 | `/terms-of-service` | ✅ Built |
@@ -36,6 +37,7 @@ Stack: shadcn/ui (Radix), framer-motion, sonner, next-themes, NextAuth v5 (beta,
 | `/admin/pricing` | ✅ Built — VAT / markup / ZAR→NGN exchange rate config form, shows last-updated-by |
 | `/admin/amrod` | ✅ Built — sync status/log UI (per-resource status, record counts, errors, manual trigger) |
 | `/admin/content` | ✅ Built — portfolio CRUD UI (create/edit/publish projects, image upload) |
+| `/admin/blog` | ✅ Built — post list, bulk `.md` import, Markdown editor with live preview, 18-point search/answer-engine checklist, scheduling, renames that keep old links, audit trail (`blog_audit`) |
 | `/portal` | ✅ Built — admin login (credentials), outside `/admin` route group |
 
 ### API routes (`src/app/api/`)
