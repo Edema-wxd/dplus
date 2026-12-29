@@ -1,0 +1,161 @@
+/*
+ * The blog's two surfaces. The index is browsed, so it stays on the brand's
+ * dark "ink". A post is read end to end, so it sits on "paper". Both keep
+ * their colours whatever the site theme: they are surfaces, not themes.
+ *
+ * Ruled, never boxed: structure comes from hairlines and definition lists,
+ * not cards, shadows or gradients.
+ */
+
+.blog-ink,
+.post-sheet {
+  --font-display: var(--font-sarlotte), Georgia, serif;
+  --font-text: var(--font-raleway), system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  font-family: var(--font-text);
+}
+
+/* ── Brand surface: index, closing band ─────────────────── */
+
+.blog-ink {
+  --ink: #1a1a1a;
+  --board: oklch(0.155 0.005 226);
+  --board-rule: oklch(0.29 0.006 226);
+  --chalk: oklch(0.97 0.004 85);
+  --chalk-soft: oklch(0.82 0.004 85);
+  --chalk-muted: oklch(0.69 0.004 85);
+  --accent: #f0c04a;
+  --accent-ink: #1a1a1a;
+  --focus: var(--accent);
+  background: var(--ink);
+  color: var(--chalk);
+  color-scheme: dark;
+}
+.blog-ink ::selection { background: var(--accent); color: var(--accent-ink); }
+
+/* ── Paper: the article ─────────────────────────────────── */
+
+.post-sheet {
+  --paper: oklch(0.985 0.004 85);
+  --paper-ink: oklch(0.17 0.006 226);
+  --paper-soft: oklch(0.44 0.006 226);
+  --paper-rule: oklch(0.87 0.004 85);
+  --paper-raised: oklch(0.96 0.004 85);
+  --pin-ink: oklch(0.47 0.11 222);
+  --focus: var(--pin-ink);
+  background: var(--paper);
+  color: var(--paper-ink);
+  color-scheme: light;
+}
+.post-sheet ::selection { background: var(--pin-ink); color: var(--paper); }
+.post-sheet p,
+.post-sheet li,
+.post-sheet dd { text-wrap: pretty; }
+
+.blog-ink :focus-visible,
+.post-sheet :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Shared frame: 86rem, gutters 20 / 40 / 64px. */
+.blog-frame {
+  max-width: 86rem;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+@media (min-width: 640px) { .blog-frame { padding-inline: 40px; } }
+@media (min-width: 1024px) { .blog-frame { padding-inline: 64px; } }
+
+.font-display { font-family: var(--font-display); font-weight: 400; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ── Article prose ──────────────────────────────────────── */
+
+.post-body { font-size: 18px; line-height: 1.7; }
+.post-body > * + * { margin-top: 1.1em; }
+.post-body h2,
+.post-body h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-wrap: balance;
+  scroll-margin-top: 5.5rem; /* clears the fixed header */
+}
+.post-body h2 { margin-top: 2.1em; font-size: clamp(1.6rem, 3.2vw, 1.95rem); line-height: 1.1; letter-spacing: -0.012em; }
+.post-body h3 { margin-top: 1.7em; font-size: 1.32rem; line-height: 1.2; }
+.post-body h1,
+.post-body h4,
+.post-body h5,
+.post-body h6 { margin-top: 1.6em; font-size: 1rem; font-weight: 600; }
+.post-body :is(h2, h3, h4) + * { margin-top: 0.55em; }
+.post-body a { color: var(--pin-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+@media (hover: hover) and (pointer: fine) { .post-body a:hover { text-decoration-thickness: 2px; } }
+.post-body strong { font-weight: 600; }
+.post-body em { font-style: italic; }
+.post-body :is(ul, ol) { padding-left: 1.3em; }
+.post-body ul { list-style: disc; }
+.post-body ol { list-style: decimal; }
+.post-body li::marker { color: var(--paper-soft); font-variant-numeric: tabular-nums; }
+.post-body li + li { margin-top: 0.4em; }
+.post-body blockquote { border-left: 1px solid var(--paper-ink); padding-left: 1.25rem; font-size: 1.1em; line-height: 1.6; }
+.post-body code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em; background: var(--paper-raised); border-radius: 2px; padding: 0.1em 0.35em; }
+.post-body pre { overflow-x: auto; border-top: 1px solid var(--paper-rule); border-bottom: 1px solid var(--paper-rule); background: var(--paper-raised); padding: 1rem 1.25rem; font-size: 14px; line-height: 1.55; }
+.post-body pre code { background: none; padding: 0; font-size: inherit; }
+.post-body hr { margin: 2.4em 0; border: 0; border-top: 1px solid var(--paper-rule); }
+.post-body figure { margin-top: 2em; margin-bottom: 2em; }
+.post-body img { display: block; width: 100%; height: auto; }
+.post-body figcaption { margin-top: 0.7rem; border-top: 1px solid var(--paper-rule); padding-top: 0.6rem; font-size: 14px; line-height: 1.5; color: var(--paper-soft); }
+
+.post-table { overflow-x: auto; border-top: 1px solid var(--paper-ink); }
+.post-table table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.post-table th { text-align: left; font-weight: 600; padding: 0.6rem 1rem 0.6rem 0; border-bottom: 1px solid var(--paper-rule); }
+.post-table td { padding: 0.6rem 1rem 0.6rem 0; border-bottom: 1px solid color-mix(in oklch, var(--paper-rule) 70%, transparent); vertical-align: top; }
+
+/* Steps: anchors clear the fixed header. */
+.post-steps li { scroll-margin-top: 6rem; }
+
+/* ── Index rows ─────────────────────────────────────────── */
+
+.blog-row { transition: background-color 120ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .blog-row:hover { background: rgba(255, 255, 255, 0.035); }
+  .blog-row:hover .blog-row-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+}
+
+/*
+ * The one authored motion: the dates are struck once on load, like a foil
+ * stamp pressed onto a gift box, cascading down the first eight rows.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .blog-stamp {
+    animation: blog-stamp 340ms var(--ease-out) both;
+    animation-delay: calc(var(--row, 0) * 70ms);
+  }
+  @keyframes blog-stamp {
+    from { opacity: 0; transform: scale(1.12); filter: blur(1.5px); }
+    60% { opacity: 1; filter: blur(0); }
+    to { opacity: 1; transform: scale(1); filter: blur(0); }
+  }
+}
+
+/* ── FAQ and contents disclosures ───────────────────────── */
+
+.faq summary,
+.toc-disclosure summary { list-style: none; cursor: pointer; }
+.faq summary::-webkit-details-marker,
+.toc-disclosure summary::-webkit-details-marker { display: none; }
+.faq .plus,
+.toc-disclosure .plus { transition: transform 200ms var(--ease-out); }
+.faq[open] .plus,
+.toc-disclosure[open] .plus { transform: rotate(45deg); }
+
+/* ── Pressable buttons ──────────────────────────────────── */
+
+.btn { transition: transform 160ms var(--ease-out), background-color 150ms ease, color 150ms ease; }
+.btn:active { transform: scale(0.97); }
+
+@media print {
+  .post-chrome { display: none !important; }
+  .post-sheet { background: #fff; }
+}

@@ -11,6 +11,7 @@ import {
   Gift,
   RefreshCw,
   SlidersHorizontal,
+  PenLine,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +20,7 @@ const NAV_ITEMS = [
   { href: "/admin/orders", label: "Orders", icon: ShoppingBag },
   { href: "/admin/contacts", label: "Contacts", icon: Users },
   { href: "/admin/content", label: "Content", icon: Images },
+  { href: "/admin/blog", label: "Blog", icon: PenLine },
   { href: "/admin/brochures", label: "Brochures", icon: BookOpen },
   { href: "/admin/hampers", label: "Hampers", icon: Gift },
   { href: "/admin/amrod", label: "Amrod Sync", icon: RefreshCw },

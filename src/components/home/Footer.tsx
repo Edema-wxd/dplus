@@ -17,6 +17,7 @@ const navLinks = [
   { href: "/hampers", label: "Hampers" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/brochures", label: "Brochures" },
+  { href: "/blog", label: "Blog" },
   { href: "/contact-us", label: "Contact" },
 ];
 
@@ -230,6 +231,13 @@ export default function Footer() {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-2 font-raleway text-xs text-muted-foreground">
             <span>© {currentYear} De-Sign Plus. All rights reserved.</span>
             <div className="flex items-center gap-4">
+              <a
+                href="/blog/rss.xml"
+                className="hover:text-foreground transition-colors duration-200"
+              >
+                RSS feed
+              </a>
+              <span className="w-px h-3 bg-border" />
               <Link
                 href="/privacy"
                 className="hover:text-foreground transition-colors duration-200"

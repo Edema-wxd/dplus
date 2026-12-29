@@ -46,6 +46,13 @@ export const UPLOAD_SLOTS = {
   hamperPage: { types: IMAGE_TYPES, maxBytes: 8 * MB, maxFiles: 40, adminOnly: true },
   // Portfolio project photos, sent one per request from /admin/content.
   portfolioImage: { types: IMAGE_TYPES, maxBytes: 10 * MB, maxFiles: 1, adminOnly: true },
+  // Blog covers, social images and inline figures. No SVG: it can carry script.
+  blogImage: {
+    types: { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" },
+    maxBytes: 4 * MB,
+    maxFiles: 1,
+    adminOnly: true,
+  },
   // The PDFs people download.
   brochurePdf: { types: { "application/pdf": "pdf" }, maxBytes: 32 * MB, maxFiles: 1, adminOnly: true },
   hamperPdf: { types: { "application/pdf": "pdf" }, maxBytes: 32 * MB, maxFiles: 1, adminOnly: true },

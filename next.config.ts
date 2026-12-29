@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
     if (!process.env.VERCEL_ENV) return [];
     return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
   },
+  // Each blog post as plain Markdown, at the post's address plus .md.
+  async rewrites() {
+    return [{ source: "/blog/:slug.md", destination: "/blog/:slug/md" }];
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "amrcdn.amrod.co.za" },

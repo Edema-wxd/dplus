@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,9 @@ function Navbar() {
   const [mounted, setMounted] = useState(false);
   const { resolvedTheme } = useTheme();
   const { count } = useCart();
+  const pathname = usePathname();
+  const current = (href: string) =>
+    (href === "/" ? pathname === "/" : pathname === href) ? ("page" as const) : undefined;
 
   useEffect(() => {
     setMounted(true);
@@ -39,6 +43,7 @@ function Navbar() {
     { href: "/hampers", label: "Hampers" },
     { href: "/portfolio", label: "Portfolio" },
     { href: "/brochures", label: "Brochures" },
+    { href: "/blog", label: "Blog" },
     { href: "/contact-us", label: "Contact" },
   ];
 
@@ -117,7 +122,7 @@ function Navbar() {
             {/* Desktop Navigation */}
             <motion.div
               variants={itemVariants}
-              className="hidden lg:flex items-center space-x-8"
+              className="hidden xl:flex items-center space-x-8"
             >
               {navItems.map((item, index) => (
                 <motion.div
@@ -128,6 +133,7 @@ function Navbar() {
                   <Link
                     href={item.href}
                     id={index.toString()}
+                    aria-current={current(item.href)}
                     className="font-sarlotte text-foreground/80 hover:text-foreground text-lg font-medium transition-colors duration-200 relative group"
                   >
                     {item.label}
@@ -144,7 +150,7 @@ function Navbar() {
             {/* CTA Button + Theme Toggle */}
             <motion.div
               variants={itemVariants}
-              className="hidden lg:flex items-center gap-4"
+              className="hidden xl:flex items-center gap-4"
             >
               <Link
                 href="/basket"
@@ -171,7 +177,7 @@ function Navbar() {
             {/* Mobile Menu Button */}
             <motion.div
               variants={itemVariants}
-              className="lg:hidden flex items-center gap-2"
+              className="xl:hidden flex items-center gap-2"
             >
               <Link
                 href="/basket"
@@ -227,7 +233,7 @@ function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-background/60 backdrop-blur-sm z-40 lg:hidden"
+            className="fixed inset-0 bg-background/60 backdrop-blur-sm z-40 xl:hidden"
             onClick={() => setIsOpen(false)}
           />
         )}
@@ -241,7 +247,7 @@ function Navbar() {
             animate="open"
             exit="closed"
             variants={mobileMenuVariants}
-            className="fixed top-0 right-0 h-full w-80 bg-background border-l border-border z-50 lg:hidden"
+            className="fixed top-0 right-0 h-full w-80 bg-background border-l border-border z-50 xl:hidden"
           >
             <div className="flex flex-col h-full">
               {/* Mobile Menu Header */}
@@ -270,6 +276,7 @@ function Navbar() {
                       <Link
                         href={item.href}
                         id={index.toString()}
+                        aria-current={current(item.href)}
                         onClick={() => setIsOpen(false)}
                         className="font-sarlotte text-foreground/80 hover:text-foreground text-2xl font-medium transition-colors duration-200 block py-2"
                       >
